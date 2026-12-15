@@ -34,10 +34,9 @@ jobs:
         run: |
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "sdk.dir=$SDK_DIR" > local.properties
-          if [ ! -f gradlew ]; then
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-          fi
+          gradle wrapper --gradle-version 8.7 --distribution-type bin
           chmod +x gradlew
+          ./gradlew --version
           mkdir -p app/src/main/assets
           cp -r www/* app/src/main/assets/
 
