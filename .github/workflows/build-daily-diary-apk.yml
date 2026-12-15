@@ -37,13 +37,3 @@ jobs:
         with:
           name: Daily-Diary-APK
           path: app/build/outputs/apk/debug/*.apk
-
-      - name: Create GitHub Release on workflow_dispatch
-        if: github.event_name == 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0-daily-diary
-          name: Daily Diary v1.0.0 APK
-          files: app/build/outputs/apk/debug/*.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
