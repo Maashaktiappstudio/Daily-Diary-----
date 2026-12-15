@@ -19,11 +19,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Prepare assets and Gradle wrapper
+      - name: Prepare SDK, assets and Gradle wrapper
         run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "sdk.dir=$SDK_DIR" > local.properties
           if [ ! -f gradlew ]; then
             gradle wrapper --gradle-version 8.7 --distribution-type bin
           fi
@@ -39,3 +38,4 @@ jobs:
         with:
           name: Daily-Diary-APK
           path: app/build/outputs/apk/debug/*.apk
+
